@@ -110,6 +110,7 @@ export const CustomFieldsDialog: React.FC<CustomFieldsDialogProps> = ({
     taxExemptionOption?: string;
     taxNumber1?: string;
     taxDate1?: string;
+    assessmentPeriod?: string;
     taxNumber2?: string;
     taxDate2?: string;
     taxValidFrom?: string;
@@ -128,6 +129,7 @@ export const CustomFieldsDialog: React.FC<CustomFieldsDialogProps> = ({
       'signatureLocation',
       'taxNumber1',
       'taxDate1',
+      'assessmentPeriod',
       'taxNumber2',
       'taxDate2',
       'taxValidFrom'
@@ -171,6 +173,7 @@ export const CustomFieldsDialog: React.FC<CustomFieldsDialogProps> = ({
       taxExemptionOption,
       taxNumber1,
       taxDate1,
+      assessmentPeriod,
       taxNumber2,
       taxDate2,
       taxValidFrom,
@@ -188,6 +191,7 @@ export const CustomFieldsDialog: React.FC<CustomFieldsDialogProps> = ({
         taxExemptionOption: setTaxExemptionOption,
         taxNumber1: setTaxNumber1,
         taxDate1: setTaxDate1,
+        assessmentPeriod: setAssessmentPeriod,
         taxNumber2: setTaxNumber2,
         taxDate2: setTaxDate2,
         taxValidFrom: setTaxValidFrom,
@@ -213,6 +217,7 @@ export const CustomFieldsDialog: React.FC<CustomFieldsDialogProps> = ({
   const [taxExemptionOption, setTaxExemptionOption] = useState<'freistellungsbescheid' | 'vorlaeufigeBescheinigung'>('freistellungsbescheid');
   const [taxNumber1, setTaxNumber1] = useState('Frankfurt/Main StNr. 14 255 72251');
   const [taxDate1, setTaxDate1] = useState('23.12.2025');
+  const [assessmentPeriod, setAssessmentPeriod] = useState('');
   const [taxNumber2, setTaxNumber2] = useState('Frankfurt/Main StNr. 4525057301');
   const [taxDate2, setTaxDate2] = useState('29.04.2011');
   const [taxValidFrom, setTaxValidFrom] = useState('27.12.2016');
@@ -431,6 +436,7 @@ export const CustomFieldsDialog: React.FC<CustomFieldsDialogProps> = ({
           taxExemptionOption: setTaxExemptionOption,
           taxNumber1: setTaxNumber1,
           taxDate1: setTaxDate1,
+          assessmentPeriod: setAssessmentPeriod,
           taxNumber2: setTaxNumber2,
           taxDate2: setTaxDate2,
           taxValidFrom: setTaxValidFrom,
@@ -634,6 +640,7 @@ export const CustomFieldsDialog: React.FC<CustomFieldsDialogProps> = ({
       taxExemptionOption: taxExemptionOption,
       taxNumber1,
       taxDate1,
+      assessmentPeriod,
       taxNumber2,
       taxDate2,
       taxValidFrom,
@@ -1118,6 +1125,14 @@ export const CustomFieldsDialog: React.FC<CustomFieldsDialogProps> = ({
                 value={taxDate1}
                 onChange={setTaxDate1}
                 helperText={t('pdfExport.customFields.taxDateHint')}
+                sx={{ mb: 0 }}
+              />
+              <FormField
+                type="text"
+                label="Veranlagungszeitraum"
+                value={assessmentPeriod}
+                onChange={setAssessmentPeriod}
+                helperText="Optional: letzter Veranlagungszeitraum laut Freistellungsbescheid; leer lassen, wenn unbekannt"
                 sx={{ mb: 0 }}
               />
             </>
