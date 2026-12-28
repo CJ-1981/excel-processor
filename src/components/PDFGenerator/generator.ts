@@ -130,6 +130,12 @@ function substituteVariables(text: string, context: PDFGenerationContext): strin
     .replace(/\{\{pageNum\}\}/g, '')  // Placeholder for footer
     .replace(/\{\{totalPages\}\}/g, '');
 
+  // Veranlagungszeitraum clause: omitted entirely when period is empty/unknown
+  result = result.replace(/\{\{customFields\.assessmentPeriodClause\}\}/g,
+    context.customFields?.assessmentPeriod
+      ? ` für den letzten Veranlagungszeitraum ${context.customFields.assessmentPeriod}`
+      : '');
+
   // Support customFields
   if (context.customFields) {
     for (const [key, value] of Object.entries(context.customFields)) {

@@ -217,7 +217,7 @@ export const CustomFieldsDialog: React.FC<CustomFieldsDialogProps> = ({
   const [taxExemptionOption, setTaxExemptionOption] = useState<'freistellungsbescheid' | 'vorlaeufigeBescheinigung'>('freistellungsbescheid');
   const [taxNumber1, setTaxNumber1] = useState('Frankfurt/Main StNr. 14 255 72251');
   const [taxDate1, setTaxDate1] = useState('23.12.2025');
-  const [assessmentPeriod, setAssessmentPeriod] = useState('2022 bis 2024');
+  const [assessmentPeriod, setAssessmentPeriod] = useState('');
   const [taxNumber2, setTaxNumber2] = useState('Frankfurt/Main StNr. 4525057301');
   const [taxDate2, setTaxDate2] = useState('29.04.2011');
   const [taxValidFrom, setTaxValidFrom] = useState('27.12.2016');
@@ -1132,7 +1132,7 @@ export const CustomFieldsDialog: React.FC<CustomFieldsDialogProps> = ({
                 label="Veranlagungszeitraum"
                 value={assessmentPeriod}
                 onChange={setAssessmentPeriod}
-                helperText="Letzter Veranlagungszeitraum laut Freistellungsbescheid, z. B. 2022 bis 2024"
+                helperText="Optional: letzter Veranlagungszeitraum laut Freistellungsbescheid; leer lassen, wenn unbekannt"
                 sx={{ mb: 0 }}
               />
             </>

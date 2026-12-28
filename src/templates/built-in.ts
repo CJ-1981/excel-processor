@@ -14,7 +14,7 @@ export const BUILT_IN_TEMPLATES: PDFTemplate[] = [
       signatureLocation: 'Kelsterbach',
       taxNumber1: 'Frankfurt/Main StNr. 14 255 72251',
       taxDate1: '23.12.2025',
-      assessmentPeriod: '2022 bis 2024', // probable; confirm from Freistellungsbescheid
+      assessmentPeriod: '', // set from Freistellungsbescheid when known; omitted from sentence when empty
       taxNumber2: 'Frankfurt/Main StNr. 4525057301',
       taxDate2: '29.04.2011',
       taxValidFrom: '27.12.2016',
@@ -187,7 +187,7 @@ export const BUILT_IN_TEMPLATES: PDFTemplate[] = [
       // First tax exemption option (Freistellungsbescheid)
       {
         type: 'checkbox',
-        label: 'Wir sind wegen Förderung gemeinnütziger Zwecke (Religion §52 Abs.2 Satz 1 Nr. 2 AO) nach dem letzten uns zugegangenen Freistellungsbescheid bzw. nach der Anlage zum Körperschaftsteuerbescheid des Finanzamtes {{customFields.taxNumber1}}, vom {{customFields.taxDate1}} für den letzten Veranlagungszeitraum {{customFields.assessmentPeriod}} nach § 5 Abs. 1 Nr. 9 des Körperschaftsteuergesetzes von der Körperschaftsteuer und nach § 3 Nr. 6 des Gewerbesteuergesetzes von der Gewerbesteuer befreit.',
+        label: 'Wir sind wegen Förderung gemeinnütziger Zwecke (Religion §52 Abs.2 Satz 1 Nr. 2 AO) nach dem letzten uns zugegangenen Freistellungsbescheid bzw. nach der Anlage zum Körperschaftsteuerbescheid des Finanzamtes {{customFields.taxNumber1}}, vom {{customFields.taxDate1}}{{customFields.assessmentPeriodClause}} nach § 5 Abs. 1 Nr. 9 des Körperschaftsteuergesetzes von der Körperschaftsteuer und nach § 3 Nr. 6 des Gewerbesteuergesetzes von der Gewerbesteuer befreit.',
         checked: '{{customFields.taxExemptionOption}}',
         x: 15,
         y: 152,

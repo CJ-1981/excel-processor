@@ -33,7 +33,7 @@ const CONFIG = {
   taxExemptionOption: 'freistellungsbescheid', // Tax Exemption According to Exemption Notice
   taxNumber1: 'Frankfurt/Main StNr. 14 255 72251',
   taxDate1: '23.12.2025',
-  assessmentPeriod: '2022 bis 2024', // probable; confirm from Freistellungsbescheid
+  assessmentPeriod: '', // set from Freistellungsbescheid when known; omitted when empty
   verzichtJa: 'false',   // Waiver of Expenditure Reimbursement: No
   verzichtNein: 'true',
   notMembership: 'false', // Not a Membership Fee: unchecked (as in 2024/2025 certificates)
