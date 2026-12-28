@@ -14,6 +14,7 @@ export const BUILT_IN_TEMPLATES: PDFTemplate[] = [
       signatureLocation: 'Kelsterbach',
       taxNumber1: 'Frankfurt/Main StNr. 14 255 72251',
       taxDate1: '23.12.2025',
+      assessmentPeriod: '2022 bis 2024', // probable; confirm from Freistellungsbescheid
       taxNumber2: 'Frankfurt/Main StNr. 4525057301',
       taxDate2: '29.04.2011',
       taxValidFrom: '27.12.2016',
@@ -186,7 +187,7 @@ export const BUILT_IN_TEMPLATES: PDFTemplate[] = [
       // First tax exemption option (Freistellungsbescheid)
       {
         type: 'checkbox',
-        label: 'Wir sind wegen Förderung gemeinnütziger Zwecke (Religion §52 Abs.2 Satz 1 Nr. 2 AO) nach dem letzten uns zugegangenen Freistellungsbescheid bzw. nach der Anlage zum Körperschaftsteuerbescheid des Finanzamtes {{customFields.taxNumber1}}, vom {{customFields.taxDate1}} nach § 5 Abs. 1 Nr. 9 des Körperschaftsteuergesetzes von der Körperschaftsteuer und nach § 3 Nr. 6 des Gewerbesteuergesetzes von der Gewerbesteuer befreit.',
+        label: 'Wir sind wegen Förderung gemeinnütziger Zwecke (Religion §52 Abs.2 Satz 1 Nr. 2 AO) nach dem letzten uns zugegangenen Freistellungsbescheid bzw. nach der Anlage zum Körperschaftsteuerbescheid des Finanzamtes {{customFields.taxNumber1}}, vom {{customFields.taxDate1}} für den letzten Veranlagungszeitraum {{customFields.assessmentPeriod}} nach § 5 Abs. 1 Nr. 9 des Körperschaftsteuergesetzes von der Körperschaftsteuer und nach § 3 Nr. 6 des Gewerbesteuergesetzes von der Gewerbesteuer befreit.',
         checked: '{{customFields.taxExemptionOption}}',
         x: 15,
         y: 152,
@@ -195,17 +196,17 @@ export const BUILT_IN_TEMPLATES: PDFTemplate[] = [
         group: 'taxExemption',
         groupValue: 'freistellungsbescheid',
       },
-      // Second tax exemption option (vorläufige Bescheinigung) - checked by default
+      // Second tax exemption option (§ 60a AO Feststellung, amtliches Muster)
       {
         type: 'checkbox',
-        label: 'Wir sind wegen Förderung gemeinnütziger Zwecke (Religion §52 Abs.2 Satz 1 Nr. 2 AO) durch vorläufige Bescheinigung des Finanzamtes {{customFields.taxNumber2}}, vom {{customFields.taxDate2}} ab {{customFields.taxValidFrom}} als steuerbegünstigten Zwecken dienend anerkannt.',
+        label: 'Die Einhaltung der satzungsmäßigen Voraussetzungen nach den §§ 51, 59, 60 und 61 AO wurde vom Finanzamt Frankfurt am Main nach § 60a AO gesondert festgestellt. Wir fördern nach unserer Satzung gemeinnützige Zwecke (Religion §52 Abs.2 Satz 1 Nr. 2 AO).',
         checked: '{{customFields.taxExemptionOption}}',
         x: 15,
         y: 175,
         fontSize: 8,
         boxSize: 4,
         group: 'taxExemption',
-        groupValue: 'vorlaeufigeBescheinigung',
+        groupValue: 'vorlaeufigeBescheinigung', // internal value kept for dialog compatibility
       },
       // Confirmation about fund usage
       {
@@ -217,15 +218,15 @@ export const BUILT_IN_TEMPLATES: PDFTemplate[] = [
         bold: true,
         fontSize: 8,
       },
-      // Membership contribution checkbox
+      // No further confirmations declaration (Sammelbestätigung Muster).
+      // Mitgliedsbeitrag line omitted: church charges no member fee.
       {
-        type: 'checkbox',
-        label: 'Es wird bestätigt, dass es sich nicht um einen Mitgliedsbeitrag i.S.v § 10b Abs. 1 Satz 2 Einkommensteuergesetzes handelt.',
-        checked: '{{customFields.notMembership}}',
+        type: 'textBlock',
+        content: 'Es wird bestätigt, dass über die in der Gesamtsumme enthaltenen Zuwendungen keine weiteren Bestätigungen, weder formelle Zuwendungsbestätigungen noch Beitragsquittungen oder Ähnliches ausgestellt wurden und werden.',
         x: 15,
         y: 210,
+        width: 180,
         fontSize: 8,
-        boxSize: 4,
       },
       // Divider line 2
       {
@@ -299,7 +300,7 @@ export const BUILT_IN_TEMPLATES: PDFTemplate[] = [
       // Additional notice
       {
         type: 'textBlock',
-        content: 'Diese Bestätigung wird nicht als Nachweis für die steuerliche Berücksichtigung der Zuwendung anerkannt, wenn das Datum des Freistellungsbescheides länger als 5 Jahre bzw. das Datum der vorläufigen Bescheinigung länger als 3 Jahre seit Ausstellung der Bestätigung zurückliegt (BMF vom 15.12.1994 - BStBl I S. 884).',
+        content: 'Diese Bestätigung wird nicht als Nachweis für die steuerliche Berücksichtigung der Zuwendung anerkannt, wenn das Datum des Freistellungsbescheides länger als 5 Jahre bzw. das Datum der Feststellung der Einhaltung der satzungsmäßigen Voraussetzungen nach § 60a Abs. 1 AO länger als 3 Jahre seit Ausstellung des Bescheides zurückliegt (§ 63 Abs. 5 AO).',
         x: 15,
         y: 280,
         width: 180,

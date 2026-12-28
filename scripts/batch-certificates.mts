@@ -33,6 +33,7 @@ const CONFIG = {
   taxExemptionOption: 'freistellungsbescheid', // Tax Exemption According to Exemption Notice
   taxNumber1: 'Frankfurt/Main StNr. 14 255 72251',
   taxDate1: '23.12.2025',
+  assessmentPeriod: '2022 bis 2024', // probable; confirm from Freistellungsbescheid
   verzichtJa: 'false',   // Waiver of Expenditure Reimbursement: No
   verzichtNein: 'true',
   notMembership: 'false', // Not a Membership Fee: unchecked (as in 2024/2025 certificates)
@@ -73,6 +74,7 @@ export async function generateOne(d: any, outDir: string): Promise<string> {
     signatureLocation: d.signatureLocation ?? CONFIG.signatureLocation,
     taxNumber1: CONFIG.taxNumber1,
     taxDate1: CONFIG.taxDate1,
+    assessmentPeriod: d.assessmentPeriod ?? CONFIG.assessmentPeriod,
     verzichtJa: CONFIG.verzichtJa,
     verzichtNein: CONFIG.verzichtNein,
     taxExemptionOption: d.taxExemptionOption ?? CONFIG.taxExemptionOption,
