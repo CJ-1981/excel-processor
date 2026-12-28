@@ -191,6 +191,7 @@ export const CustomFieldsDialog: React.FC<CustomFieldsDialogProps> = ({
         taxNumber2: setTaxNumber2,
         taxDate2: setTaxDate2,
         taxValidFrom: setTaxValidFrom,
+        notMembership: (value: any) => setNotMembership(value === true || value === 'true'),
       };
 
       Object.entries(defaults).forEach(([key, value]) => {
@@ -420,7 +421,7 @@ export const CustomFieldsDialog: React.FC<CustomFieldsDialogProps> = ({
       // Set default values from template, falling back to hardcoded defaults
       setWaiverChoice('no');
       setTaxExemptionOption('freistellungsbescheid');
-      setNotMembership(true);
+      setNotMembership(template.customFieldDefaults?.notMembership === true || template.customFieldDefaults?.notMembership === 'true');
 
       // Flexible mapping: automatically apply all customFieldDefaults to matching state variables
       if (template.customFieldDefaults) {
@@ -433,6 +434,7 @@ export const CustomFieldsDialog: React.FC<CustomFieldsDialogProps> = ({
           taxNumber2: setTaxNumber2,
           taxDate2: setTaxDate2,
           taxValidFrom: setTaxValidFrom,
+          notMembership: (value: any) => setNotMembership(value === true || value === 'true'),
         };
 
         // Load saved values from localStorage (priority over template defaults)

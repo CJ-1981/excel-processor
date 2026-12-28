@@ -35,7 +35,7 @@ const CONFIG = {
   taxDate1: '23.12.2025',
   verzichtJa: 'false',   // Waiver of Expenditure Reimbursement: No
   verzichtNein: 'true',
-  notMembership: 'true', // Not a Membership Fee: checked
+  notMembership: 'false', // Not a Membership Fee: unchecked (as in 2024/2025 certificates)
 };
 
 function stampDataUrl(): string {
