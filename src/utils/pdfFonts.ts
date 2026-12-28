@@ -4,7 +4,7 @@
  * Korean characters will appear as garbled text in PDFs
  */
 
-import jsPDF from 'jspdf';
+import { jsPDF } from 'jspdf';
 
 const koreanFontLoaded = false;
 
